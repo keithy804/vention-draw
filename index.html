@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Office Sweepstake Draw 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pitch:#06140f;--pitch-2:#0c2419;--line:rgba(214,193,123,0.18);
+    --gold:#e8c75a;--gold-dim:#9a874a;--chalk:#f3f1e7;
+    --mint:#5fe3a1;--muted:#8fa39a;--silver:#c8c8c8;--bronze:#d4956a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:'Archivo',system-ui,sans-serif;background:radial-gradient(circle at 50% -10%,#11341f 0%,transparent 55%),var(--pitch);color:var(--chalk);min-height:100vh;padding:28px 18px 60px;line-height:1.45}
+  .wrap{max-width:1080px;margin:0 auto}
+  header{text-align:center;border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:22px}
+  .eyebrow{font-family:'Bebas Neue',sans-serif;letter-spacing:.32em;font-size:14px;color:var(--gold)}
+  h1{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(42px,9vw,82px);line-height:.92;margin:6px 0 4px}
+  h1 .sub{display:block;color:var(--muted);font-size:clamp(14px,2.8vw,19px);letter-spacing:.2em;margin-top:10px}
+
+  /* ── Tier key ── */
+  .tier-key{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center;margin-bottom:22px;padding:12px 18px;background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:6px;font-size:13px}
+  .tk{display:flex;align-items:center;gap:7px;color:var(--muted)}
+  .tk b{font-family:'Bebas Neue';font-size:13px;padding:2px 7px;border-radius:3px;letter-spacing:.05em}
+  .tk.t1 b{background:rgba(232,199,90,.18);color:var(--gold)}
+  .tk.t2 b{background:rgba(200,200,200,.1);color:var(--silver)}
+  .tk.t3 b{background:rgba(212,149,106,.14);color:var(--bronze)}
+  .tk.t4 b{background:rgba(143,163,154,.1);color:var(--muted)}
+  .tk-sep{width:1px;height:14px;background:var(--line)}
+  .tk-note{color:var(--muted);font-size:12px;font-style:italic;text-align:center}
+
+  /* ── Controls ── */
+  .controls{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
+  button{font-family:'Bebas Neue',sans-serif;letter-spacing:.12em;font-size:20px;cursor:pointer;border:none;border-radius:2px;padding:14px 30px;transition:transform .15s,box-shadow .2s,background .2s}
+  button:active{transform:translateY(1px)}
+  .btn-draw{background:linear-gradient(180deg,#f0d06a,var(--gold));color:#1a1206;box-shadow:0 6px 0 var(--gold-dim)}
+  .btn-draw:hover{box-shadow:0 6px 22px rgba(232,199,90,.45)}
+  .btn-draw:disabled{opacity:.5;cursor:wait;box-shadow:none}
+  .btn-ghost{background:transparent;color:var(--chalk);border:1px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+  button:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+
+  /* ── Empty state ── */
+  .empty{text-align:center;color:var(--muted);padding:60px 20px;border:1px dashed var(--line);border-radius:6px;font-size:17px}
+  .empty strong{color:var(--chalk);display:block;font-size:22px;font-family:'Bebas Neue';letter-spacing:.06em;margin-bottom:6px}
+
+  /* ── Grid & Cards ── */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .card{background:linear-gradient(180deg,var(--pitch-2),#081a12);border:1px solid var(--line);border-radius:8px;padding:18px 18px 14px;opacity:0;transform:translateY(14px)}
+  .card.in{animation:rise .5s forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .card-head{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+  .player{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:.04em}
+  .avg-badge{font-family:'Bebas Neue';font-size:13px;letter-spacing:.08em;color:var(--muted);text-align:right}
+  .avg-badge b{display:block;color:var(--gold);font-size:22px;line-height:1}
+
+  ul{list-style:none}
+  li.team{display:flex;align-items:center;gap:10px;padding:7px 4px;border-bottom:1px solid rgba(255,255,255,.04);opacity:0;transform:translateX(-8px)}
+  li.team.in{animation:slide .35s forwards}
+  @keyframes slide{to{opacity:1;transform:none}}
+  li.team:last-child{border-bottom:none}
+  .flag{font-size:21px;line-height:1;width:26px;text-align:center}
+  .tname{flex:1;font-weight:600;font-size:14px}
+  .tname .host{color:var(--gold);font-size:10px;font-weight:700;letter-spacing:.08em;margin-left:5px}
+  .grp{font-family:'Bebas Neue';font-size:12px;color:var(--muted);width:16px;text-align:center}
+  .tbadge{font-family:'Bebas Neue';font-size:11px;letter-spacing:.04em;padding:2px 5px;border-radius:3px;min-width:22px;text-align:center}
+  .tbadge.t1{background:rgba(232,199,90,.18);color:var(--gold)}
+  .tbadge.t2{background:rgba(200,200,200,.1);color:var(--silver)}
+  .tbadge.t3{background:rgba(212,149,106,.14);color:var(--bronze)}
+  .tbadge.t4{background:rgba(143,163,154,.1);color:var(--muted)}
+  .wr{font-size:12px;color:var(--muted);width:34px;text-align:right;font-variant-numeric:tabular-nums}
+
+  /* ── Leaderboard ── */
+  .leader{margin-top:8px;margin-bottom:24px;border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:rgba(232,199,90,.04);display:none}
+  .leader h2{font-family:'Bebas Neue';font-weight:400;letter-spacing:.14em;font-size:18px;color:var(--gold);margin-bottom:10px}
+  .lrow{display:flex;align-items:center;gap:12px;padding:5px 0;font-size:15px}
+  .lrow .pos{font-family:'Bebas Neue';color:var(--muted);width:24px;font-size:18px}
+  .lrow .lname{flex:1;font-weight:600}
+  .lrow .bar{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--mint),var(--gold));min-width:6px}
+  .lrow .score{width:54px;text-align:right;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+  .lrow:first-child .lname{color:var(--gold)}
+
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:36px;letter-spacing:.04em}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--mint);color:#06140f;font-weight:700;padding:11px 20px;border-radius:4px;opacity:0;transition:.25s;pointer-events:none;font-size:14px}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">The Office Sweepstake · Tiered Draw</div>
+    <h1>World Cup Draw 2026<span class="sub">48 nations · 10 desks · one bragging-rights champion</span></h1>
+  </header>
+
+  <div class="tier-key">
+    <span class="tk t1"><b>T1</b> Elite · #1–10</span>
+    <span class="tk-sep"></span>
+    <span class="tk t2"><b>T2</b> Strong · #11–22</span>
+    <span class="tk-sep"></span>
+    <span class="tk t3"><b>T3</b> Contenders · #23–34</span>
+    <span class="tk-sep"></span>
+    <span class="tk t4"><b>T4</b> Underdogs · #35+</span>
+    <span class="tk-sep"></span>
+    <span class="tk-note">Everyone draws exactly 1 from T1, T2 &amp; T3 — T4 underdogs fill the rest</span>
+  </div>
+
+  <div class="controls">
+    <button class="btn-draw" id="drawBtn">Make the Draw</button>
+    <button class="btn-ghost" id="copyBtn" style="display:none">Copy Results</button>
+  </div>
+
+  <div class="leader" id="leader">
+    <h2>Squad Strength · lower average ranking = stronger draw</h2>
+    <div id="leaderRows"></div>
+  </div>
+
+  <div id="board">
+    <div class="empty">
+      <strong>Balanced Draw Ready</strong>
+      Every desk is guaranteed one Elite (T1), one Strong (T2) and one Contender (T3).<br>The luck lives entirely in the T4 underdogs.
+    </div>
+  </div>
+
+  <footer>Rankings reflect FIFA World Rankings at draw · Tiers: T1 #1–10 · T2 #11–22 · T3 #23–34 · T4 #35+ · Re-draw as many times as the arguments require</footer>
+</div>
+<div class="toast" id="toast">Copied to clipboard</div>
+
+<script>
+// 48 teams. Tiers split exactly: T1=10, T2=10, T3=10, T4=18
+// Distribution: each person gets 1×T1 + 1×T2 + 1×T3 + 1-2×T4
+// 8 people get 5 teams (2×T4), 2 people get 4 teams (1×T4)
+
+const TEAMS=[
+  {n:"Canada",g:"B",r:30,host:true,f:"🇨🇦"},
+  {n:"Mexico",g:"A",r:15,host:true,f:"🇲🇽"},
+  {n:"USA",g:"D",r:16,host:true,f:"🇺🇸"},
+  {n:"Algeria",g:"J",r:28,f:"🇩🇿"},
+  {n:"Argentina",g:"J",r:3,f:"🇦🇷"},
+  {n:"Australia",g:"D",r:27,f:"🇦🇺"},
+  {n:"Austria",g:"J",r:24,f:"🇦🇹"},
+  {n:"Belgium",g:"G",r:9,f:"🇧🇪"},
+  {n:"Bosnia & Herzegovina",g:"B",r:65,f:"🇧🇦"},
+  {n:"Brazil",g:"C",r:6,f:"🇧🇷"},
+  {n:"Cabo Verde",g:"H",r:69,f:"🇨🇻"},
+  {n:"Colombia",g:"K",r:13,f:"🇨🇴"},
+  {n:"Congo DR",g:"K",r:46,f:"🇨🇩"},
+  {n:"Côte d'Ivoire",g:"E",r:34,f:"🇨🇮"},
+  {n:"Croatia",g:"L",r:11,f:"🇭🇷"},
+  {n:"Curaçao",g:"E",r:82,f:"🇨🇼"},
+  {n:"Czechia",g:"A",r:41,f:"🇨🇿"},
+  {n:"Ecuador",g:"G",r:23,f:"🇪🇨"},
+  {n:"Egypt",g:"G",r:29,f:"🇪🇬"},
+  {n:"England",g:"L",r:4,f:"🏴󠁧󠁢󠁥󠁮󠁧󠁿"},
+  {n:"France",g:"I",r:1,f:"🇫🇷"},
+  {n:"Germany",g:"E",r:10,f:"🇩🇪"},
+  {n:"Ghana",g:"L",r:74,f:"🇬🇭"},
+  {n:"Haiti",g:"C",r:83,f:"🇭🇹"},
+  {n:"IR Iran",g:"G",r:21,f:"🇮🇷"},
+  {n:"Iraq",g:"I",r:57,f:"🇮🇶"},
+  {n:"Japan",g:"F",r:18,f:"🇯🇵"},
+  {n:"Jordan",g:"J",r:63,f:"🇯🇴"},
+  {n:"Korea Republic",g:"A",r:25,f:"🇰🇷"},
+  {n:"Morocco",g:"C",r:8,f:"🇲🇦"},
+  {n:"Netherlands",g:"F",r:7,f:"🇳🇱"},
+  {n:"New Zealand",g:"G",r:85,f:"🇳🇿"},
+  {n:"Norway",g:"I",r:31,f:"🇳🇴"},
+  {n:"Panama",g:"L",r:33,f:"🇵🇦"},
+  {n:"Paraguay",g:"D",r:40,f:"🇵🇾"},
+  {n:"Portugal",g:"K",r:5,f:"🇵🇹"},
+  {n:"Qatar",g:"B",r:55,f:"🇶🇦"},
+  {n:"Saudi Arabia",g:"H",r:61,f:"🇸🇦"},
+  {n:"Scotland",g:"C",r:43,f:"🏴󠁧󠁢󠁳󠁣󠁴󠁿"},
+  {n:"Senegal",g:"I",r:14,f:"🇸🇳"},
+  {n:"South Africa",g:"A",r:60,f:"🇿🇦"},
+  {n:"Spain",g:"H",r:2,f:"🇪🇸"},
+  {n:"Sweden",g:"F",r:38,f:"🇸🇪"},
+  {n:"Switzerland",g:"B",r:19,f:"🇨🇭"},
+  {n:"Tunisia",g:"F",r:44,f:"🇹🇳"},
+  {n:"Türkiye",g:"D",r:22,f:"🇹🇷"},
+  {n:"Uruguay",g:"H",r:17,f:"🇺🇾"},
+  {n:"Uzbekistan",g:"K",r:50,f:"🇺🇿"},
+];
+
+const PEOPLE=["Renata","Jovi","Jamie","Nat","Marc","Gina","Viola","Lewis","Joe","Matt"];
+
+function getTier(r){
+  if(r<=10) return 1; // T1: France,Spain,Argentina,England,Portugal,Brazil,Netherlands,Morocco,Belgium,Germany
+  if(r<=22) return 2; // T2: Croatia,Colombia,Senegal,Mexico,USA,Uruguay,Japan,Switzerland,IRIran,Türkiye
+  if(r<=34) return 3; // T3: Ecuador,Austria,Korea,Australia,Algeria,Egypt,Canada,Norway,Panama,CôtedIvoire
+  return 4;           // T4: remaining 18 underdogs
+}
+
+function shuffle(a){
+  const arr=[...a];
+  for(let i=arr.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+  return arr;
+}
+
+let current=null;
+
+function allocate(){
+  const by={1:[],2:[],3:[],4:[]};
+  TEAMS.forEach(t=>by[getTier(t.r)].push(t));
+  [1,2,3,4].forEach(k=>by[k]=shuffle(by[k]));
+
+  const hands={};
+  PEOPLE.forEach(p=>hands[p]=[]);
+  const order=shuffle([...PEOPLE]);
+
+  // Guaranteed one slot each from T1, T2, T3
+  order.forEach((p,i)=>{
+    hands[p].push(by[1][i]);
+    hands[p].push(by[2][i]);
+    hands[p].push(by[3][i]);
+  });
+
+  // T4 (18 teams): first 2 people drawn get 1 underdog, rest get 2
+  const t4order=shuffle([...PEOPLE]);
+  let idx=0;
+  t4order.forEach((p,i)=>{
+    const count=i<2?1:2;
+    for(let j=0;j<count;j++) hands[p].push(by[4][idx++]);
+  });
+
+  const result={};
+  PEOPLE.forEach(p=>{
+    result[p]=hands[p].sort((a,b)=>a.r-b.r);
+  });
+  return result;
+}
+
+function render(hands){
+  const board=document.getElementById("board");
+  board.innerHTML="";
+  const grid=document.createElement("div");
+  grid.className="grid";
+  board.appendChild(grid);
+
+  let delay=0;
+  PEOPLE.forEach(p=>{
+    const teams=hands[p];
+    const avg=teams.reduce((s,t)=>s+t.r,0)/teams.length;
+    const card=document.createElement("div");
+    card.className="card in";
+    card.style.animationDelay=delay+"ms";
+    let rows="";
+    teams.forEach((t,i)=>{
+      const tier=getTier(t.r);
+      rows+=`<li class="team in" style="animation-delay:${delay+140+i*65}ms">
+        <span class="flag">${t.f}</span>
+        <span class="tname">${t.n}${t.host?'<span class="host">HOST</span>':''}</span>
+        <span class="grp">${t.g}</span>
+        <span class="tbadge t${tier}">T${tier}</span>
+        <span class="wr">#${t.r}</span>
+      </li>`;
+    });
+    card.innerHTML=`
+      <div class="card-head">
+        <span class="player">${p}</span>
+        <span class="avg-badge">${teams.length} teams · avg<b>#${avg.toFixed(1)}</b></span>
+      </div>
+      <ul>${rows}</ul>`;
+    grid.appendChild(card);
+    delay+=95;
+  });
+  renderLeader(hands);
+}
+
+function renderLeader(hands){
+  const rows=PEOPLE.map(p=>{
+    const t=hands[p];
+    return{p,avg:t.reduce((s,x)=>s+x.r,0)/t.length};
+  }).sort((a,b)=>a.avg-b.avg);
+  const best=rows[0].avg,worst=rows[rows.length-1].avg,span=Math.max(worst-best,1);
+  document.getElementById("leaderRows").innerHTML=rows.map((row,i)=>{
+    const pct=20+80*((worst-row.avg)/span);
+    return`<div class="lrow">
+      <span class="pos">${i+1}</span>
+      <span class="lname">${row.p}</span>
+      <span class="bar" style="width:${pct}%"></span>
+      <span class="score">#${row.avg.toFixed(1)}</span>
+    </div>`;
+  }).join("");
+  document.getElementById("leader").style.display="block";
+}
+
+document.getElementById("drawBtn").addEventListener("click",function(){
+  this.disabled=true;
+  this.textContent="Drawing…";
+  document.getElementById("leader").style.display="none";
+  setTimeout(()=>{
+    current=allocate();
+    render(current);
+    this.disabled=false;
+    this.textContent="Re-draw";
+    document.getElementById("copyBtn").style.display="inline-block";
+  },350);
+});
+
+document.getElementById("copyBtn").addEventListener("click",()=>{
+  if(!current) return;
+  const tlabel={1:"Elite",2:"Strong",3:"Contenders",4:"Underdogs"};
+  let txt="WORLD CUP 2026 OFFICE SWEEPSTAKE — TIERED DRAW\n\n";
+  PEOPLE.forEach(p=>{
+    const avg=current[p].reduce((s,x)=>s+x.r,0)/current[p].length;
+    txt+=`${p} (avg #${avg.toFixed(1)}):\n`;
+    current[p].forEach(t=>{
+      const tier=getTier(t.r);
+      txt+=`  ${t.f}  ${t.n}${t.host?" [HOST]":""} — T${tier} ${tlabel[tier]}, #${t.r}, Grp ${t.g}\n`;
+    });
+    txt+="\n";
+  });
+  navigator.clipboard.writeText(txt).then(()=>{
+    const el=document.getElementById("toast");
+    el.classList.add("show");
+    setTimeout(()=>el.classList.remove("show"),1600);
+  });
+});
+</script>
+</body>
+</html>
